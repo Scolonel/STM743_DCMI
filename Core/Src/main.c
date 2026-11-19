@@ -426,7 +426,7 @@ int main(void)
       // проверим версию индикатора 
       g_OldFW_LCD = 0;;
       uint32_t  NumVerLCD = atoi(&VerFW_LCD[19]);
-      if(NumVerLCD != 614) 
+      if(NumVerLCD != 615) 
         g_OldFW_LCD = 1;
       
   }
