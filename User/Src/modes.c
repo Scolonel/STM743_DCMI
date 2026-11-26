@@ -228,7 +228,7 @@ volatile BYTE g_NeedRetPrefKB=0; // признак куда надо вернутьс€ из редактора ѕре
 
  static uint8_t g_sw_mUSB = 0; // признак что прочитали флэшку по USB
 // 0 - из старта измерений 
-
+uint16_t g_DinamicRange = 0;
 
 
       // переключатель вывода в зависимости от комбинации
@@ -2379,7 +2379,7 @@ void ModeDrawOTDR(void) // режим отображени€ рефлектограммы
   unsigned CursorNowSW; // значение курсора дл€ подмены при переключении
   //unsigned CursorMain = (0);
   float TmpACI;
-  
+  //uint16_t cDinamicRange = 0;
   //float PosLine;// = ((ValueDS*LIGHTSPEED*1e-14)/GetIndexWAV())*CursorMain;
   //BYTE CurrLang;
   //CurrLang=GetLang(CURRENT);
@@ -2650,6 +2650,11 @@ void ModeDrawOTDR(void) // режим отображени€ рефлектограммы
         // ищем событи€ - данные в определении места событий в точках съема
         NumCalkEvents =  (CalkEventsKeys (LogData, PointsInImpulse(0), 1)); 
         IndexEvents = IndexEventsOld = 0;
+        // расчет динамического диапазона (главное длина линии 128км)
+        // берем 74 точку, и 600 точек от 4699 ищем среди них минимальную
+        // разницу возвращаем ћин - точка74
+        g_DinamicRange = CalkDinamicRange (LogData);
+        
       }
       else 
       {
@@ -2751,7 +2756,8 @@ void ModeDrawOTDR(void) // режим отображени€ рефлектограммы
     //NEX_Transmit((void*)Str);// 
     //sprintf( Str,"xstr 0,224,27,16,3,BLUE,WHITE,0,1,1,\"B:\"€€€"); // 0
     //NEX_Transmit((void*)Str);// 
-    sprintf(Str,"t4.txt=\"%s%d\"€€€", MsgMass[118][CurrLang],g_SmBE);// Slope Ќаклон
+    //sprintf(Str,"t4.txt=\"%s%d\"€€€", MsgMass[118][CurrLang],g_SmBE);// Slope Ќаклон
+    sprintf(Str,"t4.txt=\"%s\"€€€", MsgMass[118][CurrLang]);// Slope Ќаклон
     NEX_Transmit((void*)Str);// 
     
     g_NeedScr = 1; // дл€ вызова заполнени€ значений
@@ -3259,7 +3265,14 @@ void ModeEventsOTDR(void) // режим отображени€ событий рефлектограммы CHECK_OFF
       NEX_Transmit((void*)Str);    //
       sprintf(Str, "t3.txt=\"ORL\"€€€" ); //ORL, если измер€лось! 
       NEX_Transmit((void*)Str);    //
+      if(g_DinamicRange)
+      {
+      sprintf(Str, "t8.txt=\"%.2f\"€€€",g_DinamicRange/1000. ); //Empty str
+      }
+      else
+      {
       sprintf(Str, "t8.txt=\" \"€€€" ); //Empty str
+      } 
       NEX_Transmit((void*)Str);    //
       
     }

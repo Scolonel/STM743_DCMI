@@ -990,7 +990,7 @@ DWORD CheckUserGonfig (void)  // Проверка пользовательских настроек
   }
   for (int i=0; i<ARRAY_SIZE(UserSet.K_pr_SC); ++i) // проверка коэффициентов преломления волн на посадочных местах лазеров
   {
-    if (isnan(UserSet.K_pr_SC[i])||(UserSet.K_pr_SC[i]<1.4)||(UserSet.K_pr_SC[i]>1.6))
+    if (isnan(UserSet.K_pr_SC[i])||(UserSet.K_pr_SC[i]<1.399)||(UserSet.K_pr_SC[i]>1.601))
     {
       Err |=0x8000;// для того чтобы переписать !! 19.04.2013
       UserSet.K_pr_SC[i]=1.468;
@@ -1735,7 +1735,7 @@ BYTE CheckSavedTrace(void) // функция контроля сохраненной рефлектограммы
   if (SettingRefl.Index_Comm > ARRAY_SIZE(CommentsOTDR) -1) Err++;
   if (SettingRefl.SW_LW > 2) Err++;
   if (SettingRefl.SubModeRef > 1) Err++;
-  if ((SettingRefl.K_pr > 1.6)||(SettingRefl.K_pr < 1.4)) Err++;
+  if ((SettingRefl.K_pr > 1.601)||(SettingRefl.K_pr < 1.399)) Err++;
   if (SettingRefl.SetModeLW > 7) SettingRefl.SetModeLW=0; // не может быть конфигурации больше 7
   if (Err)
   {

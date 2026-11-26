@@ -757,6 +757,27 @@ unsigned short CalkEventsKeys (unsigned short* array, unsigned short PII, BYTE T
   return NumEvents;
 }
 
+// расчет динамического диапазона (главное длина линии 128км)
+// берем 74 точку, и 600 точек от 4699 ищем среди них минимальную
+// разницу возвращаем Мин - точка74
+uint16_t CalkDinamicRange (unsigned short* array) 
+{
+  uint16_t MinS = 65535;
+  uint16_t Result = 0;
+  if (GetIndexLN()==6) // 128 km? 2 sign
+  {
+    for (int i=4699; i<5300; i++)
+    {
+      if(array[i]< MinS) 
+      {
+        MinS = array[i];
+      }
+      
+    }
+    Result = (MinS - array[74]);
+  }
+  return Result;
+}
 // проверка на возможное затухание без отражательного события
 // 
 void CalkNonReflDwn (void)

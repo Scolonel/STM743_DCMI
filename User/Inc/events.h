@@ -56,6 +56,10 @@ unsigned short GetNumEvents (void); // возвращает число событий (
 unsigned short GetSetEnaEvents (unsigned Dir); // устанавливает возвращает признак разрешения событий
 void InitEventsTable (void); // инициализация структур событий
 unsigned short CalkEventsKeys (unsigned short* array, unsigned short PII, BYTE Type); // вычисление событий для текущей рефлектограммы
+// расчет динамического диапазона (главное длина линии 128км)
+// берем 74 точку, и 600 точек от 4699 ищем среди них минимальную
+// разницу возвращаем Мин - точка74
+uint16_t CalkDinamicRange (unsigned short* array); 
 // Расчет разницы по бегущему шаблону (на растоянии длительности импульса на интервале как в корреляции,
 // считаем средние по краям и если превышает порог то выводим значение разницы)
 unsigned short CalkDownJump (unsigned short* array, unsigned short BeginPoint, unsigned short Size);
